@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A 10-vertex counterexample to Conjecture 8.1}, pdfauthor={Linh V. H. Le}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\DeclareMathOperator{\lk}{lk}
+
+\begin{document}
+
+{\large\textbf{A 10-vertex counterexample to Conjecture 8.1}}\\[2pt]
+Linh V. H. Le
+
+Start from a $6$-cycle $(u_1, u_2, u_3, u_4, u_5, u_6)$. Add vertices $a_1, a_2, a_3$ joined to $\{u_1, u_2\}$, $\{u_3, u_4\}$, $\{u_5, u_6\}$, respectively, and add a vertex $c$ joined to $A = \{a_1, a_2, a_3\}$. Call this $10$-vertex $3$-regular graph $G$. At $n = 4$ and $\Delta = 3$, $(G, A)$ is a counterexample to Conjecture~8.1 of Kim and Lew (2022):
+
+\begin{center}
+\begin{tikzpicture}[scale=1.12,
+  vtx/.style={circle,fill=black,inner sep=1.5pt},
+  avtx/.style={circle,draw=black,thick,fill=white,inner sep=1.8pt}]
+  \coordinate (c) at (0,0);
+  \coordinate (a1) at (90:1.12);
+  \coordinate (a2) at (330:1.12);
+  \coordinate (a3) at (210:1.12);
+  \coordinate (u1) at (118:2.12);
+  \coordinate (u2) at (62:2.12);
+  \coordinate (u3) at (358:2.12);
+  \coordinate (u4) at (302:2.12);
+  \coordinate (u5) at (238:2.12);
+  \coordinate (u6) at (182:2.12);
+  \fill[black!5] (a1) -- (u1) -- (u2) -- cycle;
+  \fill[black!5] (a2) -- (u3) -- (u4) -- cycle;
+  \fill[black!5] (a3) -- (u5) -- (u6) -- cycle;
+  \draw[thick] (u1) -- (u2) -- (u3) -- (u4) -- (u5) -- (u6) -- cycle;
+  \draw[thick] (a1) -- (u1) (a1) -- (u2);
+  \draw[thick] (a2) -- (u3) (a2) -- (u4);
+  \draw[thick] (a3) -- (u5) (a3) -- (u6);
+  \draw[thick] (c) -- (a1) (c) -- (a2) (c) -- (a3);
+  \node[vtx,label={[font=\small,inner sep=2.5pt]150:$c$}] at (c) {};
+  \node[avtx,label={[font=\small,inner sep=2.5pt]-12:$a_1$}] at (a1) {};
+  \node[avtx,label={[font=\small,inner sep=2.5pt]222:$a_2$}] at (a2) {};
+  \node[avtx,label={[font=\small,inner sep=2.5pt]-42:$a_3$}] at (a3) {};
+  \node[vtx,label={[font=\small,inner sep=2.5pt]120:$u_1$}] at (u1) {};
+  \node[vtx,label={[font=\small,inner sep=2.5pt]60:$u_2$}] at (u2) {};
+  \node[vtx,label={[font=\small,inner sep=2.5pt]0:$u_3$}] at (u3) {};
+  \node[vtx,label={[font=\small,inner sep=2.5pt]-60:$u_4$}] at (u4) {};
+  \node[vtx,label={[font=\small,inner sep=2.5pt]-120:$u_5$}] at (u5) {};
+  \node[vtx,label={[font=\small,inner sep=2.5pt]180:$u_6$}] at (u6) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[leftmargin=*,itemsep=7pt]
+\item \textbf{Independent $4$-sets of $G$.} The vertex set partitions into $\{c\}$ and the three triangles $T_i = \{a_i, u_{2i-1}, u_{2i}\}$ ($i = 1, 2, 3$), so any independent $4$-set $I$ contains $c$ and one vertex from each $T_i$. Since $c$ is adjacent to $a_1, a_2, a_3$, $I \setminus \{c\}$ is an independent $3$-set of the $6$-cycle $(u_1, \dots, u_6)$, forcing $I = M_1 := \{c, u_1, u_3, u_5\}$ or $I = M_2 := \{c, u_2, u_4, u_6\}$.
+\item \textbf{The link is a homotopy $4$-sphere.} Set $W = V(G) \setminus A = \{c, u_1, \dots, u_6\}$. Because $A$ is disjoint from $M_1$ and $M_2$, a subset $\sigma \subseteq W$ lies in $X := \lk(I_4(G), A)$ if and only if $M_1 \nsubseteq \sigma$ and $M_2 \nsubseteq \sigma$. On $W$ ($|W| = 7$), the combinatorial Alexander dual $D(X) = 2^{\{u_2, u_4, u_6\}} \cup 2^{\{u_1, u_3, u_5\}} \simeq S^0$ is two disjoint $2$-simplices, so Alexander duality (Theorem~2.4) gives $\tilde{H}_4(X) \cong \tilde{H}_0(D(X)) \neq 0$ (indeed, $X \setminus c = 2^{W \setminus \{c\}}$ and $\lk(X, c) \cong S^1 * S^1 \cong S^3$, so $X \simeq S^4$).
+\item \textbf{Collapsibility $C(X) = 5 > 4$.} By Wegner's Lemma (Lemma~2.1), $C(X) \ge L(X) \ge 5 > 4 = \lfloor (4 - 1) \cdot 3 / 2 \rfloor$. Collapsing the unique $5$-simplex $W \setminus \{c\}$ via its free face $\{u_1, u_3, u_5\}$ leaves a $4$-dimensional subcomplex, so $C(X) = 5$.
+\end{enumerate}
+
+The parameters $(n, \Delta, |V|) = (4, 3, 10)$ are strictly minimal by Proposition~5.5 ($\Delta \le 2$), Section~5.1 ($n \le 3$), and Proposition~3.5 ($|V| \le 9$ gives $|V \setminus A| \le 6$, so $C \le \lfloor \frac{3}{4} \cdot 6 \rfloor = 4$). Moreover, for $G^{(k)}$ the disjoint union of $k$ copies of $G$ and $A^{(k)}$ the union of their $A$-sets ($n = 3k + 1$, $\Delta = 3$), we have $\lk(I_{3k+1}(G^{(k)}), A^{(k)}) \cong X^{*k}$; by Theorem~2.2 and Lemma~2.1, $\tilde{H}_{5k-1}(X^{*k}) \neq 0$ gives $C(X^{*k}) \ge 5k$, while join subadditivity $C(X^{*k}) \le k\,C(X) = 5k$ gives $C = 5k > \lfloor 9k/2 \rfloor$ (gap $\lceil k/2 \rceil \to \infty$).
+
+\end{document}

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Counterexample to a Conjecture of Kim and Lew on Bounded-Independence Complexes"
+  description: "Let G = (V, E) be a graph, n >= 1 an integer, and I_n(G) the simplicial complex of subsets of V(G) that do not contain an independent set of size n. Kim and Lew (Israel J. Math. 249, 2022; arXiv:1912.12605) conjectured that for every graph G with maximum degree at most Delta and every independent set A subseteq V with |A| = n - 1, the collapsibility number of the link lk(I_n(G), A) is at most floor((n - 1) Delta / 2) (Conjecture 8.1). We present a connected 10-vertex 3-regular graph G and a 3-element independent set A such that lk(I_4(G), A) is homotopy equivalent to S^4 and has collapsibility number 5 > 4 = floor(3 · 3 / 2), refuting Conjecture 8.1 and attaining simultaneous minimality in n, Delta, and |V|. Taking k disjoint copies of G yields 3-regular graphs with n = 3k + 1 for every k >= 1 whose link collapsibility number is 5k, exceeding floor((n - 1) Delta / 2) = floor(9k / 2) by ceil(k / 2)."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO", "math.AT"]
+  msc2020: ["05E45", "05C69", "05C07", "55U10"]
+
+sources:
+  - title: "A Counterexample to a Conjecture of Kim and Lew on Bounded-Independence Complexes"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/kim-lew-1912-12605-c81"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/kim-lew-1912-12605-c81/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Complexes of graphs with bounded independence number"
+    authors:
+      - "Minki Kim"
+      - "Alan Lew"
+    id: "arxiv:1912.12605"
+    type: "paper"
+    location: "https://arxiv.org/abs/1912.12605"
+    relationship: "background"
+    note: "Conjecture 8.1 (Section 8, p. 31; Israel J. Math. 249 (2022), 83–120) conjectures that for every simple graph G with maximum degree at most Delta, every integer n >= 1, and every independent set A of size n - 1, C(lk(I_n(G), A)) <= floor((n - 1) * Delta / 2). Refuted here."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves ¬ LinkCollapsibilityConjecture (with answer := false), constructing the explicit 10-vertex 3-regular graph witnessG and independent 3-set {0, 1, 2} and proving that lk(I_4(witnessG), {0, 1, 2}) is not 4-collapsible (whereas floor((4 - 1) * 3 / 2) = 4). Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "AI-assisted mathematical proof search, computational verification, and Lean formalization verified with lake build, leanchecker, and Comparator (--paranoid) using only standard axioms (propext, Quot.sound, Classical.choice)."
+
+fidelity:
+  divergences: "None; KimLew1912.LinkCollapsibilityConjecture formalizes Conjecture 8.1 of Kim and Lew (arXiv:1912.12605v1, Section 8, p. 31) verbatim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "KimLew1912"
+  statements:
+    - source: "A Counterexample to a Conjecture of Kim and Lew on Bounded-Independence Complexes"
+      lean: "KimLew1912.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
